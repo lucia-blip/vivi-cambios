@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Viví Cambios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:      #6B7BAE;
+    --blue-dark: #4A5A8E;
+    --blue-pale: #A8B4D0;
+    --cream:     #F5F0D0;
+    --cream2:    #EDE8C4;
+    --ink:       #1E1E2E;
+    --ink2:      #3A3A52;
+    --muted:     #8888A4;
+    --glass:     rgba(255,255,255,0.72);
+    --glass2:    rgba(255,255,255,0.50);
+    --border:    rgba(107,123,174,0.16);
+    --border2:   rgba(107,123,174,0.30);
+    --r:         18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    background-color: #EAE8F0;
+    /* SVG grid texture matching the brand image */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%23EAE8F0'/%3E%3Cpath d='M0 0h28M0 28h28M0 0v28M28 0v28' stroke='%236B7BAE' stroke-width='0.35' opacity='0.30'/%3E%3C/svg%3E");
+  }
+
+  #app {
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    color: var(--ink);
+    position: relative;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: rgba(234,232,240,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 18px 20px 0;
+    border-bottom: 1px solid var(--border2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .logo-text { display: flex; flex-direction: column; line-height: 1; gap: 1px; }
+
+  .logo-vivi {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    background: var(--blue-dark);
+    color: white;
+    padding: 2px 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .logo-cambios {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    background: var(--cream);
+    color: var(--blue-dark);
+    padding: 1px 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .logo-icon { width: 38px; height: 38px; }
+
+  .date-greeting {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+    text-align: right;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── NAV ── */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    padding: 9px 13px 11px;
+    font-size: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .nav-tab .tab-emoji { font-size: 16px; }
+  .nav-tab.active { color: var(--blue-dark); border-bottom-color: var(--blue); }
+
+  /* ── CONTENT ── */
+  .content { padding: 24px 16px 90px; display: none; }
+  .content.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 22px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ── FRASE ── */
+  .frase-card {
+    background: var(--blue-dark);
+    border-radius: var(--r);
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .frase-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    color: rgba(255,255,255,0.08);
+    position: absolute;
+    top: -20px; left: 8px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .frase-card p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--r);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border2);
+  }
+
+  .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+
+  .card-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+  }
+
+  details summary {
+    cursor: pointer;
+    font-size: 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-top: 10px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    user-select: none;
+  }
+  details[open] summary::before { content: "▾ "; }
+  details:not([open]) summary::before { content: "▸ "; }
+
+  details .recipe-body {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.7;
+    font-family: 'Syne', sans-serif;
+  }
+  details .recipe-body h4 {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 12px 0 5px;
+  }
+  details .recipe-body ul, details .recipe-body ol { padding-left: 18px; }
+  details .recipe-body li { margin-bottom: 4px; font-size: 12px; }
+
+  /* ── AGUA ── */
+  .agua-display { text-align: center; margin: 22px 0 12px; }
+  .agua-count {
+    font-family: 'Nunito', sans-serif;
+    font-size: 96px;
+    font-weight: 300;
+    color: var(--blue-dark);
+    line-height: 1;
+  }
+  .agua-label { font-size: 11px; color: var(--muted); margin-top: 6px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+
+  .vasos-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin: 16px 0;
+  }
+
+  .vaso {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    border: 1.5px solid var(--border2);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--glass2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vaso.lleno { background: var(--blue); border-color: var(--blue); }
+  .vaso:active { transform: scale(0.9); }
+
+  .agua-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+
+  .meta-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .meta-row label { font-size: 11px; color: var(--muted); white-space: nowrap; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .meta-row input[type=range] { flex: 1; accent-color: var(--blue-dark); }
+  .meta-row span { font-size: 13px; font-weight: 700; color: var(--blue-dark); min-width: 56px; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    background: var(--blue-dark);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 26px;
+    font-size: 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: var(--cream2); }
+
+  /* ── RESPIRACION ── */
+  .resp-ejercicios { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+
+  .resp-option {
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border2);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--glass2);
+    backdrop-filter: blur(8px);
+  }
+  .resp-option.selected { border-color: var(--blue-dark); background: var(--cream); }
+  .resp-option-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .resp-option-desc { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 0.03em; }
+
+  .respiracion-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 2px solid var(--blue-pale);
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: var(--cream);
+    transition: transform 1s ease, background 1s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .resp-phase { font-size: 11px; font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--blue-dark); letter-spacing: 0.1em; text-transform: uppercase; }
+  .resp-timer {
+    font-family: 'Nunito', sans-serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--blue-dark);
+    line-height: 1;
+  }
+
+  /* ── ESTADO ── */
+  .estado-emojis { display: flex; gap: 6px; justify-content: space-between; margin: 16px 0; }
+
+  .estado-btn {
+    flex: 1;
+    padding: 12px 4px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border2);
+    background: var(--glass2);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-size: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .estado-btn .e-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+  .estado-btn.selected { border-color: var(--blue-dark); background: var(--cream); color: var(--blue-dark); }
+
+  .textarea-custom {
+    width: 100%;
+    border: 1.5px solid var(--border2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .textarea-custom:focus { border-color: var(--blue); }
+
+  .historial-item {
+    border-left: 3px solid var(--blue-pale);
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: var(--glass);
+    border-radius: 0 12px 12px 0;
+  }
+  .hist-fecha { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hist-texto { font-size: 13px; color: var(--ink2); margin-top: 3px; line-height: 1.5; }
+
+  .success-msg {
+    background: #dff2e8;
+    color: #2a6040;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 11px;
+    font-family: 'Montserrat', sans-serif;
+    display: none;
+    text-align: center;
+  }
+
+  .historial-seccion { margin-top: 26px; }
+  .hist-titulo {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  /* ── MOVIMIENTO ── */
+  .actividad-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .act-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 1px solid var(--border2);
+  }
+  .act-info { flex: 1; }
+  .act-name { font-size: 13px; font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--ink); margin-bottom: 4px; letter-spacing: 0.01em; }
+  .act-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .act-tags { margin-top: 8px; }
+
+  /* ── SUEÑO ── */
+  .sueno-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .sueno-row label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    width: 130px;
+    flex-shrink: 0;
+  }
+  .sueno-row input[type=number] {
+    border: 1.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--glass2);
+    outline: none;
+    width: 72px;
+    text-align: center;
+  }
+  .sueno-row input[type=number]:focus { border-color: var(--blue); }
+
+  .sueno-quality { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  .quality-btn {
+    padding: 7px 13px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border2);
+    background: var(--glass2);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quality-btn.selected { background: var(--blue-dark); color: white; border-color: var(--blue-dark); }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    margin-top: 20px;
+    padding: 16px 18px;
+    background: var(--cream);
+    border-radius: var(--r);
+    border: 1px solid var(--border2);
+    text-align: center;
+  }
+  .progress-label { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .progress-track { height: 6px; background: rgba(107,123,174,0.15); border-radius: 10px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--blue-dark); border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+  .progress-pct { font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 800; color: var(--blue-dark); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo-text">
+        <span class="logo-vivi">Viví</span>
+        <span class="logo-cambios">Cambios</span>
+      </div>
+      <svg class="logo-icon" viewBox="0 0 36 36" fill="none">
+        <ellipse cx="18" cy="26" rx="9" ry="2.5" fill="#6B7BAE" opacity="0.15"/>
+        <path d="M18 30 C12 24 8 19 8 13 C8 9.5 10.5 7 13.5 7 C15.8 7 17.5 8.4 18 10 C18.5 8.4 20.2 7 22.5 7 C25.5 7 28 9.5 28 13 C28 19 24 24 18 30Z" fill="#6B7BAE" opacity="0.45"/>
+        <path d="M10 26 Q18 22 26 26" stroke="#6B7BAE" stroke-width="1.2" fill="none"/>
+        <path d="M11 28 Q18 24.5 25 28" stroke="#6B7BAE" stroke-width="0.8" fill="none" opacity="0.5" stroke-dasharray="2,2"/>
+      </svg>
+      <div class="date-greeting" id="date-display"></div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('recetas',this)"><span class="tab-emoji">🥗</span>Recetas</button>
+      <button class="nav-tab" onclick="switchTab('respiracion',this)"><span class="tab-emoji">🌬️</span>Respirar</button>
+      <button class="nav-tab" onclick="switchTab('agua',this)"><span class="tab-emoji">💧</span>Agua</button>
+      <button class="nav-tab" onclick="switchTab('estado',this)"><span class="tab-emoji">🌟</span>Hoy</button>
+      <button class="nav-tab" onclick="switchTab('movimiento',this)"><span class="tab-emoji">🏃</span>Mover</button>
+      <button class="nav-tab" onclick="switchTab('sueno',this)"><span class="tab-emoji">😴</span>Sueño</button>
+    </div>
+  </div>
+
+  <!-- ===== RECETAS ===== -->
+  <div id="tab-recetas" class="content active">
+    <div class="frase-card">
+      <p>"Comer bien no es un acto de disciplina. Es un acto de amor propio que se aprende despacio."</p>
+    </div>
+    <div class="section-title">Recetas</div>
+    <div class="section-sub">Con las medidas exactas de tu plan</div>
+
+    <!-- DESAYUNOS -->
+    <div style="font-size:10px;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;">— Desayuno y merienda —</div>
+
+    <div class="card">
+      <div class="tag">Desayuno</div><div class="tag">10 min</div>
+      <div class="card-title">Huevos revueltos con espinaca y palta</div>
+      <div class="card-meta">Proteína + grasa saludable</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>2 huevos</strong> (revueltos)</li>
+            <li><strong>60 g</strong> espinaca fresca</li>
+            <li><strong>40 g</strong> palta (≈ ¼ palta mediana)</li>
+            <li>Sal, pimienta, ajo en polvo</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Saltear la espinaca en sartén sin aceite, 2 min.</li>
+            <li>Agregar los huevos batidos y revolver suavemente.</li>
+            <li>Servir con la palta en rodajas al costado.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="tag">Desayuno</div><div class="tag">5 min</div>
+      <div class="card-title">Yogur natural con frutos secos</div>
+      <div class="card-meta">Proteína + grasa saludable</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>150 ml</strong> yogur natural sin azúcar</li>
+            <li><strong>4 nueces</strong> o <strong>8 almendras</strong></li>
+            <li>Opcional: canela en polvo a gusto</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Servir el yogur en un bowl.</li>
+            <li>Agregar los frutos secos encima.</li>
+            <li>Espolvorear canela si querés.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="tag">Desayuno</div><div class="tag">5 min</div>
+      <div class="card-title">Queso port salut con pepino y aceitunas</div>
+      <div class="card-meta">Proteína + grasa saludable</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>30 g</strong> queso port salut</li>
+            <li><strong>60 g</strong> pepino en rodajas</li>
+            <li><strong>3 aceitunas</strong></li>
+            <li>Sal, pimienta y orégano</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cortar el queso y el pepino.</li>
+            <li>Disponer en un plato con las aceitunas.</li>
+            <li>Condimentar con orégano y pimienta.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <!-- MERIENDA -->
+    <div style="font-size:10px;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 10px;">— Merienda —</div>
+
+    <div class="card">
+      <div class="tag">Merienda</div><div class="tag">2 min</div>
+      <div class="card-title">Fruta del día con semillas molidas</div>
+      <div class="card-meta">Hidrato + grasa · 1 fruta por día, solo en merienda</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>1 fruta</strong> de estación (manzana, pera, durazno, kiwi, naranja)</li>
+            <li><strong>20 g (1 cda. sopera)</strong> semillas molidas (lino, chía o girasol)</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cortar la fruta en trozos.</li>
+            <li>Espolvorear las semillas molidas encima.</li>
+            <li>Consumir de inmediato.</li>
+          </ol>
+          <h4>Nota</h4>
+          <ul><li>Solo 1 fruta al día. Siempre en la merienda, no en otra comida.</li></ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="tag">Merienda</div><div class="tag">5 min</div>
+      <div class="card-title">Huevo a la plancha con tomate cherry</div>
+      <div class="card-meta">Proteína + vegetal</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>2 huevos</strong> a la plancha o duros</li>
+            <li><strong>60 g</strong> tomate cherry o en rodajas</li>
+            <li>Sal, pimienta, albahaca</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cocinar los huevos a la plancha con sartén antiadherente (sin aceite).</li>
+            <li>Servir con el tomate fresco condimentado.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <!-- ALMUERZO Y CENA -->
+    <div style="font-size:10px;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 10px;">— Almuerzo y cena —</div>
+
+    <div class="card">
+      <div class="tag">Almuerzo</div><div class="tag">Cena</div><div class="tag">25 min</div>
+      <div class="card-title">Pollo grillado con vegetales salteados</div>
+      <div class="card-meta">150 g proteína · 150 g vegetales · 1 cda. aceite de oliva</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>150 g</strong> pechuga de pollo</li>
+            <li><strong>150 g</strong> vegetales mixtos (zucchini + morrón + brócoli; sin papa, batata ni choclo)</li>
+            <li><strong>1 cda.</strong> aceite de oliva</li>
+            <li>Sal, ajo, pimentón ahumado, orégano</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Condimentar el pollo con sal, ajo y pimentón.</li>
+            <li>Grillar en sartén antiadherente 6–7 min por lado.</li>
+            <li>Saltear los vegetales con el aceite de oliva hasta tiernos.</li>
+            <li>Servir juntos.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="tag">Almuerzo</div><div class="tag">Cena</div><div class="tag">20 min</div>
+      <div class="card-title">Pescado al horno con espárragos y tomate</div>
+      <div class="card-meta">150 g proteína · 150 g vegetales · 1 cda. aceite de oliva</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>150 g</strong> filet de merluza, brótola o salmón</li>
+            <li><strong>150 g</strong> espárragos + tomate en rodajas (sin papa, batata ni choclo)</li>
+            <li><strong>1 cda.</strong> aceite de oliva</li>
+            <li>Limón, sal, pimienta, eneldo o perejil</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Precalentar horno a 200°C.</li>
+            <li>Colocar el pescado en asadera, regar con aceite y limón.</li>
+            <li>Distribuir los vegetales alrededor.</li>
+            <li>Hornear 15–18 min hasta cocción completa.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="tag">Almuerzo</div><div class="tag">Cena</div><div class="tag">20 min</div>
+      <div class="card-title">Carne roja con ensalada de hojas verdes</div>
+      <div class="card-meta">150 g proteína · 150 g vegetales · 1 cda. aceite de oliva</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>150 g</strong> bife, lomo o nalga magra</li>
+            <li><strong>150 g</strong> lechuga + rúcula + pepino + tomate (sin papa, batata ni choclo)</li>
+            <li><strong>1 cda.</strong> aceite de oliva (para la ensalada)</li>
+            <li>Sal, pimienta, limón</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cocinar la carne a la plancha con sal y pimienta, sin aceite.</li>
+            <li>Armar la ensalada y condimentar con el aceite de oliva y limón.</li>
+            <li>Servir la carne sobre o al lado de la ensalada.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="tag">Almuerzo</div><div class="tag">Cena</div><div class="tag">15 min</div>
+      <div class="card-title">Cerdo con vegetales al wok</div>
+      <div class="card-meta">150 g proteína · 150 g vegetales · 1 cda. aceite de oliva</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>150 g</strong> lomo de cerdo en tiras</li>
+            <li><strong>150 g</strong> repollo + zanahoria + morrón (sin papa, batata ni choclo)</li>
+            <li><strong>1 cda.</strong> aceite de oliva</li>
+            <li>Ajo, jengibre, sal, pimienta</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Calentar el aceite en wok o sartén a fuego alto.</li>
+            <li>Sellar el cerdo 3–4 min hasta dorado.</li>
+            <li>Agregar los vegetales y saltear 5 min más.</li>
+            <li>Condimentar con ajo, jengibre, sal y pimienta.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="tag">Almuerzo</div><div class="tag">Cena</div><div class="tag">10 min</div>
+      <div class="card-title">3 huevos con vegetales al vapor</div>
+      <div class="card-meta">150 g proteína (opción no ideal, máx. ocasional) · 150 g vegetales · 1 cda. aceite de oliva</div>
+      <details>
+        <summary>Ver receta</summary>
+        <div class="recipe-body">
+          <h4>Ingredientes (medidas exactas)</h4>
+          <ul>
+            <li><strong>3 huevos</strong> (duros, revueltos o a la plancha)</li>
+            <li><strong>150 g</strong> brócoli + coliflor + zapallito (sin papa, batata ni choclo)</li>
+            <li><strong>1 cda.</strong> aceite de oliva</li>
+            <li>Sal, limón, perejil</li>
+          </ul>
+          <h4>Nota importante</h4>
+          <ul><li>Lo ideal es consumir <strong>3 huevos por día</strong> en total. Usar huevos como proteína de almuerzo/cena solo ocasionalmente.</li></ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cocinar los vegetales al vapor 8 min.</li>
+            <li>Preparar los huevos de la forma preferida.</li>
+            <li>Condimentar los vegetales con aceite de oliva, sal y limón.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ===== RESPIRACION ===== -->
+  <div id="tab-respiracion" class="content">
+    <div class="frase-card">
+      <p>"Tu respiración es el ancla más confiable que tenés. Siempre está, siempre funciona."</p>
+    </div>
+    <div class="section-title">Respiración</div>
+    <div class="section-sub">Elegí un ejercicio y acompañá el ritmo.</div>
+
+    <div class="resp-ejercicios">
+      <div class="resp-option selected" onclick="selectEjercicio(this,'4-7-8',[4,7,8,0],['Inhalar','Sostener','Exhalar',''])">
+        <div class="resp-option-name">4-7-8 · Calma profunda</div>
+        <div class="resp-option-desc">Inhalar 4s · Sostener 7s · Exhalar 8s</div>
+      </div>
+      <div class="resp-option" onclick="selectEjercicio(this,'Cuadrada',[4,4,4,4],['Inhalar','Sostener','Exhalar','Pausa'])">
+        <div class="resp-option-name">Respiración cuadrada · Enfoque</div>
+        <div class="resp-option-desc">Inhalar 4s · Sostener 4s · Exhalar 4s · Pausa 4s</div>
+      </div>
+      <div class="resp-option" onclick="selectEjercicio(this,'Coherencia',[5,0,5,0],['Inhalar','','Exhalar',''])">
+        <div class="resp-option-name">Coherencia cardíaca · Equilibrio</div>
+        <div class="resp-option-desc">Inhalar 5s · Exhalar 5s · 5 minutos</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <div class="respiracion-circle" id="resp-circle">
+        <div class="resp-phase" id="resp-phase">Listo</div>
+        <div class="resp-timer" id="resp-timer">—</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button class="btn-primary" id="resp-btn" onclick="toggleRespiracion()">Comenzar</button>
+        <button class="btn-secondary" onclick="resetRespiracion()">Reiniciar</button>
+      </div>
+      <p style="font-size:12px;color:var(--vc-muted);margin-top:14px;" id="resp-ciclos">Ciclos completados: 0</p>
+    </div>
+  </div>
+
+  <!-- ===== AGUA ===== -->
+  <div id="tab-agua" class="content">
+    <div class="frase-card">
+      <p>"El agua no es un hábito pequeño. Es la base de todo lo demás."</p>
+    </div>
+    <div class="section-title">Hidratación</div>
+    <div class="section-sub" id="agua-fecha-sub">Hoy</div>
+
+    <div class="meta-row">
+      <label>Meta diaria</label>
+      <input type="range" min="4" max="12" value="8" step="1" id="agua-meta" oninput="updateAguaMeta(this.value)">
+      <span id="agua-meta-val">8 vasos</span>
+    </div>
+
+    <div class="agua-display">
+      <div class="agua-count" id="agua-count">0</div>
+      <div class="agua-label">de <span id="agua-meta-show">8</span> vasos tomados hoy</div>
+    </div>
+
+    <div class="vasos-grid" id="vasos-grid"></div>
+
+    <div class="agua-btns">
+      <button class="btn-primary" onclick="addVaso()">+ Un vaso</button>
+      <button class="btn-secondary" onclick="removeVaso()">− Quitar</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">Progreso de hoy</div>
+      <div class="progress-track">
+        <div class="progress-bar" id="agua-progress-bar"></div>
+      </div>
+      <div class="progress-pct" id="agua-progress-text">0%</div>
+    </div>
+  </div>
+
+  <!-- ===== ESTADO ===== -->
+  <div id="tab-estado" class="content">
+    <div class="frase-card">
+      <p>"Nombrar lo que sentís ya es un acto de claridad. No de debilidad."</p>
+    </div>
+    <div class="section-title">¿Cómo estás hoy?</div>
+    <div class="section-sub">Un registro honesto para vos.</div>
+
+    <div class="estado-emojis">
+      <button class="estado-btn" onclick="selectEstado(this,'Muy bien','😊')"><span class="e-icon">😊</span>Muy bien</button>
+      <button class="estado-btn" onclick="selectEstado(this,'Bien','🙂')"><span class="e-icon">🙂</span>Bien</button>
+      <button class="estado-btn" onclick="selectEstado(this,'Regular','😐')"><span class="e-icon">😐</span>Regular</button>
+      <button class="estado-btn" onclick="selectEstado(this,'Cansada','😔')"><span class="e-icon">😔</span>Cansada</button>
+      <button class="estado-btn" onclick="selectEstado(this,'Difícil','😞')"><span class="e-icon">😞</span>Difícil</button>
+    </div>
+
+    <textarea class="textarea-custom" id="estado-nota" rows="3" placeholder="¿Qué te está pasando hoy? (opcional)"></textarea>
+    <button class="btn-primary" style="width:100%;" onclick="guardarEstado()">Guardar registro</button>
+    <div class="success-msg" id="estado-success">✓ Guardado</div>
+
+    <div class="historial-seccion">
+      <div class="hist-titulo">Últimos registros</div>
+      <div id="estado-historial"></div>
+    </div>
+  </div>
+
+  <!-- ===== MOVIMIENTO ===== -->
+  <div id="tab-movimiento" class="content">
+    <div class="frase-card">
+      <p>"Mover el cuerpo no es castigarlo ni compensar nada. Es simplemente recordarle que está vivo."</p>
+    </div>
+    <div class="section-title">Movimiento libre</div>
+    <div class="section-sub">Sin impacto · Sin costo · Sin excusas.</div>
+
+    <div class="actividad-card">
+      <div class="act-icon">🚶</div>
+      <div class="act-info">
+        <div class="act-name">Caminata consciente</div>
+        <div class="act-desc">Caminá 20–30 min sin teléfono. Prestá atención a los sonidos, el piso bajo tus pies, la temperatura del aire. No es ejercicio — es meditación en movimiento.</div>
+        <div class="act-tags"><span class="tag">20–30 min</span><span class="tag">Al aire libre</span></div>
+      </div>
+    </div>
+
+    <div class="actividad-card">
+      <div class="act-icon">🧘</div>
+      <div class="act-info">
+        <div class="act-name">Estiramiento suave matutino</div>
+        <div class="act-desc">5 min después de levantarte: estirá cuello, hombros, cintura y caderas suavemente. Activá la circulación sin exigir al cuerpo antes de que esté listo.</div>
+        <div class="act-tags"><span class="tag">5–10 min</span><span class="tag">En casa</span></div>
+      </div>
+    </div>
+
+    <div class="actividad-card">
+      <div class="act-icon">💃</div>
+      <div class="act-info">
+        <div class="act-name">Baile libre en casa</div>
+        <div class="act-desc">Poné 3 canciones que te gusten y mové el cuerpo como quieras. Sin coreografía, sin objetivo. El único criterio es que te dé placer.</div>
+        <div class="act-tags"><span class="tag">10 min</span><span class="tag">En casa</span><span class="tag">Humor ↑</span></div>
+      </div>
+    </div>
+
+    <div class="actividad-card">
+      <div class="act-icon">🧸</div>
+      <div class="act-info">
+        <div class="act-name">Yoga restaurativo</div>
+        <div class="act-desc">Arrodillate, sentate sobre los talones, estirá los brazos al frente y respirá profundo. Permanecé 2–3 minutos. Es descanso activo para el sistema nervioso.</div>
+        <div class="act-tags"><span class="tag">5 min</span><span class="tag">Sin impacto</span></div>
+      </div>
+    </div>
+
+    <div class="actividad-card">
+      <div class="act-icon">🌊</div>
+      <div class="act-info">
+        <div class="act-name">Movilidad articular</div>
+        <div class="act-desc">Círculos de tobillos, rodillas, caderas, hombros y cuello. Hacé 10 círculos en cada dirección. Ideal para empezar el día o antes de estar mucho tiempo sentada.</div>
+        <div class="act-tags"><span class="tag">8 min</span><span class="tag">Sin impacto</span><span class="tag">Articulaciones</span></div>
+      </div>
+    </div>
+
+    <div class="actividad-card">
+      <div class="act-icon">🌿</div>
+      <div class="act-info">
+        <div class="act-name">Pilates de suelo básico</div>
+        <div class="act-desc">Tendida boca arriba: elevación de piernas, puente de glúteos, rotación de columna. 3 series de cada uno. Sin peso, sin equipamiento, puro control corporal.</div>
+        <div class="act-tags"><span class="tag">15–20 min</span><span class="tag">En casa</span><span class="tag">Fuerza suave</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUEÑO ===== -->
+  <div id="tab-sueno" class="content">
+    <div class="frase-card">
+      <p>"Dormir bien no es perder tiempo. Es cuando el cuerpo y la mente hacen su trabajo más importante."</p>
+    </div>
+    <div class="section-title">Registro de sueño</div>
+    <div class="section-sub">¿Cómo dormiste anoche?</div>
+
+    <div class="card">
+      <div class="sueno-row">
+        <label>Me acosté a las</label>
+        <input type="number" id="sueno-inicio" min="0" max="23" placeholder="23">
+        <span style="font-size:13px;color:var(--vc-muted);">hs</span>
+      </div>
+      <div class="sueno-row">
+        <label>Me desperté a las</label>
+        <input type="number" id="sueno-fin" min="0" max="12" placeholder="7">
+        <span style="font-size:13px;color:var(--vc-muted);">hs</span>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="font-size:13px;color:var(--vc-muted);margin-bottom:8px;">Calidad del sueño</div>
+        <div class="sueno-quality">
+          <button class="quality-btn" onclick="toggleQuality(this)">Profundo</button>
+          <button class="quality-btn" onclick="toggleQuality(this)">Interrumpido</button>
+          <button class="quality-btn" onclick="toggleQuality(this)">Con sueños</button>
+          <button class="quality-btn" onclick="toggleQuality(this)">Pesada al despertar</button>
+          <button class="quality-btn" onclick="toggleQuality(this)">Descansada</button>
+          <button class="quality-btn" onclick="toggleQuality(this)">Ansiosa</button>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="font-size:13px;color:var(--vc-muted);margin-bottom:8px;">Notas (opcional)</div>
+        <textarea class="textarea-custom" id="sueno-nota" rows="2" placeholder="¿Algo que notaste?"></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="guardarSueno()">Guardar</button>
+      <div class="success-msg" id="sueno-success">✓ Sueño registrado</div>
+    </div>
+
+    <div class="historial-seccion">
+      <div class="hist-titulo">Últimas noches</div>
+      <div id="sueno-historial"></div>
+    </div>
+  </div>
+
+</div><!-- end #app -->
+
+<script>
+// ── FECHA ──
+const now = new Date();
+const dias = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+document.getElementById('date-display').textContent = dias[now.getDay()]+' '+now.getDate()+' '+meses[now.getMonth()];
+document.getElementById('agua-fecha-sub').textContent = dias[now.getDay()]+' '+now.getDate()+' de '+meses[now.getMonth()];
+
+// ── NAVEGACIÓN ──
+function switchTab(name, el) {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── AGUA ──
+function getAguaData() {
+  try { return JSON.parse(localStorage.getItem('vc_agua_'+todayKey)||'{"vasos":0,"meta":8}'); }
+  catch(e) { return {vasos:0,meta:8}; }
+}
+function saveAguaData(d) { try { localStorage.setItem('vc_agua_'+todayKey, JSON.stringify(d)); } catch(e){} }
+
+let aguaData = getAguaData();
+document.getElementById('agua-meta').value = aguaData.meta || 8;
+document.getElementById('agua-meta-val').textContent = (aguaData.meta||8)+' vasos';
+
+function renderVasos() {
+  const meta = parseInt(aguaData.meta) || 8;
+  const count = parseInt(aguaData.vasos) || 0;
+  document.getElementById('agua-count').textContent = count;
+  document.getElementById('agua-meta-show').textContent = meta;
+  const pct = Math.min(100, Math.round((count/meta)*100));
+  document.getElementById('agua-progress-bar').style.width = pct+'%';
+  document.getElementById('agua-progress-text').textContent = pct+'%';
+  const grid = document.getElementById('vasos-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < meta; i++) {
+    const d = document.createElement('div');
+    d.className = 'vaso' + (i < count ? ' lleno' : '');
+    if (i < count) {
+      d.innerHTML = '<svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="M2.5 2h8l-1.5 11H4L2.5 2z" fill="white" opacity="0.75"/></svg>';
+    }
+    const idx = i;
+    d.onclick = () => { aguaData.vasos = idx+1; saveAguaData(aguaData); renderVasos(); };
+    grid.appendChild(d);
+  }
+}
+
+function addVaso() {
+  const meta = parseInt(aguaData.meta)||8;
+  if (aguaData.vasos < meta) { aguaData.vasos++; saveAguaData(aguaData); renderVasos(); }
+}
+function removeVaso() {
+  if (aguaData.vasos > 0) { aguaData.vasos--; saveAguaData(aguaData); renderVasos(); }
+}
+function updateAguaMeta(v) {
+  aguaData.meta = parseInt(v);
+  document.getElementById('agua-meta-val').textContent = v+' vasos';
+  saveAguaData(aguaData);
+  renderVasos();
+}
+renderVasos();
+
+// ── RESPIRACION ──
+let respEjercicio = { name:'4-7-8', phases:[4,7,8,0], labels:['Inhalar','Sostener','Exhalar',''] };
+let respRunning = false;
+let respInterval = null;
+let respPhaseIdx = 0;
+let respCount = 0;
+let respCiclos = 0;
+
+function selectEjercicio(el, name, phases, labels) {
+  document.querySelectorAll('.resp-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  respEjercicio = { name, phases, labels };
+  resetRespiracion();
+}
+
+function resetRespiracion() {
+  respRunning = false;
+  clearInterval(respInterval);
+  respPhaseIdx = 0; respCount = 0; respCiclos = 0;
+  const circle = document.getElementById('resp-circle');
+  circle.style.transform = 'scale(1)';
+  circle.style.background = 'var(--cream)';
+  document.getElementById('resp-phase').textContent = 'Listo';
+  document.getElementById('resp-timer').textContent = '—';
+  document.getElementById('resp-btn').textContent = 'Comenzar';
+  document.getElementById('resp-ciclos').textContent = 'Ciclos completados: 0';
+}
+
+function toggleRespiracion() {
+  if (respRunning) {
+    respRunning = false;
+    clearInterval(respInterval);
+    document.getElementById('resp-btn').textContent = 'Continuar';
+    return;
+  }
+  respRunning = true;
+  document.getElementById('resp-btn').textContent = 'Pausar';
+  startPhase();
+}
+
+function startPhase() {
+  const phases = respEjercicio.phases;
+  const labels = respEjercicio.labels;
+  let idx = respPhaseIdx;
+  while (idx < phases.length && phases[idx] === 0) idx++;
+  if (idx >= phases.length) {
+    respPhaseIdx = 0; respCiclos++;
+    document.getElementById('resp-ciclos').textContent = 'Ciclos completados: '+respCiclos;
+    startPhase(); return;
+  }
+  respPhaseIdx = idx;
+  const duration = phases[idx];
+  const label = labels[idx] || '';
+  const circle = document.getElementById('resp-circle');
+  document.getElementById('resp-phase').textContent = label;
+  if (label === 'Inhalar') { circle.style.transform = 'scale(1.22)'; circle.style.background = '#D8DFEE'; }
+  else if (label === 'Exhalar') { circle.style.transform = 'scale(0.88)'; circle.style.background = 'var(--cream)'; }
+  else { circle.style.transform = 'scale(1.1)'; circle.style.background = '#EDE8C4'; }
+  respCount = duration;
+  document.getElementById('resp-timer').textContent = respCount;
+  clearInterval(respInterval);
+  respInterval = setInterval(() => {
+    if (!respRunning) { clearInterval(respInterval); return; }
+    respCount--;
+    document.getElementById('resp-timer').textContent = respCount;
+    if (respCount <= 0) {
+      clearInterval(respInterval);
+      respPhaseIdx++;
+      if (respPhaseIdx >= phases.length) {
+        respPhaseIdx = 0; respCiclos++;
+        document.getElementById('resp-ciclos').textContent = 'Ciclos completados: '+respCiclos;
+      }
+      startPhase();
+    }
+  }, 1000);
+}
+
+// ── ESTADO ──
+let estadoSeleccionado = '';
+
+function selectEstado(el, label, icon) {
+  document.querySelectorAll('.estado-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  estadoSeleccionado = icon+' '+label;
+}
+
+function guardarEstado() {
+  if (!estadoSeleccionado) { alert('Seleccioná cómo te sentís primero.'); return; }
+  const nota = document.getElementById('estado-nota').value;
+  let historial;
+  try { historial = JSON.parse(localStorage.getItem('vc_estado')||'[]'); } catch(e){ historial=[]; }
+  historial.unshift({
+    fecha: todayKey,
+    hora: now.getHours()+':'+String(now.getMinutes()).padStart(2,'0'),
+    estado: estadoSeleccionado,
+    nota: nota
+  });
+  if (historial.length > 30) historial = historial.slice(0,30);
+  try { localStorage.setItem('vc_estado', JSON.stringify(historial)); } catch(e){}
+  const s = document.getElementById('estado-success');
+  s.style.display = 'block';
+  setTimeout(() => s.style.display = 'none', 2200);
+  document.getElementById('estado-nota').value = '';
+  estadoSeleccionado = '';
+  document.querySelectorAll('.estado-btn').forEach(b => b.classList.remove('selected'));
+  renderEstadoHistorial();
+}
+
+function renderEstadoHistorial() {
+  const cont = document.getElementById('estado-historial');
+  let historial;
+  try { historial = JSON.parse(localStorage.getItem('vc_estado')||'[]'); } catch(e){ historial=[]; }
+  if (!historial.length) { cont.innerHTML = '<p style="font-size:13px;color:var(--vc-muted);">Sin registros aún.</p>'; return; }
+  cont.innerHTML = historial.slice(0,6).map(e =>
+    `<div class="historial-item">
+      <div class="hist-fecha">${e.fecha} · ${e.hora}</div>
+      <div class="hist-texto">${e.estado}${e.nota ? ' — '+e.nota : ''}</div>
+    </div>`
+  ).join('');
+}
+renderEstadoHistorial();
+
+// ── SUEÑO ──
+function toggleQuality(el) { el.classList.toggle('selected'); }
+
+function guardarSueno() {
+  const inicio = document.getElementById('sueno-inicio').value;
+  const fin = document.getElementById('sueno-fin').value;
+  const nota = document.getElementById('sueno-nota').value;
+  const qualities = Array.from(document.querySelectorAll('.quality-btn.selected')).map(b => b.textContent);
+  let historial;
+  try { historial = JSON.parse(localStorage.getItem('vc_sueno')||'[]'); } catch(e){ historial=[]; }
+  historial.unshift({ fecha: todayKey, inicio: inicio||'?', fin: fin||'?', quality: qualities, nota: nota });
+  if (historial.length > 14) historial = historial.slice(0,14);
+  try { localStorage.setItem('vc_sueno', JSON.stringify(historial)); } catch(e){}
+  const s = document.getElementById('sueno-success');
+  s.style.display = 'block';
+  setTimeout(() => s.style.display = 'none', 2200);
+  document.getElementById('sueno-inicio').value = '';
+  document.getElementById('sueno-fin').value = '';
+  document.getElementById('sueno-nota').value = '';
+  document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('selected'));
+  renderSuenoHistorial();
+}
+
+function renderSuenoHistorial() {
+  const cont = document.getElementById('sueno-historial');
+  let historial;
+  try { historial = JSON.parse(localStorage.getItem('vc_sueno')||'[]'); } catch(e){ historial=[]; }
+  if (!historial.length) { cont.innerHTML = '<p style="font-size:13px;color:var(--vc-muted);">Sin registros aún.</p>'; return; }
+  cont.innerHTML = historial.slice(0,5).map(e =>
+    `<div class="historial-item">
+      <div class="hist-fecha">${e.fecha}</div>
+      <div class="hist-texto">🌙 ${e.inicio}hs → ☀️ ${e.fin}hs${e.quality.length ? ' · '+e.quality.join(', ') : ''}${e.nota ? ' — '+e.nota : ''}</div>
+    </div>`
+  ).join('');
+}
+renderSuenoHistorial();
+</script>
+</body>
+</html>
