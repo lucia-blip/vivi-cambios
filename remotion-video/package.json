@@ -1,0 +1,21 @@
+{
+  "name": "cambios-que-cambian-video",
+  "version": "1.0.0",
+  "description": "Video de presentación - Cambios que Cambian",
+  "scripts": {
+    "start": "npx remotion studio",
+    "build": "npx remotion render CambiosVideo out/presentacion.mp4",
+    "render": "npx remotion render CambiosVideo out/presentacion.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "remotion": "4.0.290",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.4.5"
+  }
+}
